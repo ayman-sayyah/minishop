@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دليل مشروع MiniShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --ok: #16a34a;
+        --ok-soft: #dcfce7;
+        --warn: #b45309;
+        --warn-soft: #fef3c7;
+        --bad: #dc2626;
+        --bad-soft: #fee2e2;
+        --code-bg: #0f172a;
+        --code-text: #e2e8f0;
+        --code-comment: #94a3b8;
+        --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --card: #111827;
+          --text: #e5e7eb;
+          --muted: #94a3b8;
+          --border: #1f2937;
+          --primary: #818cf8;
+          --primary-soft: #1e1b4b;
+          --ok: #4ade80;
+          --ok-soft: #052e16;
+          --warn: #fbbf24;
+          --warn-soft: #3a2a05;
+          --bad: #f87171;
+          --bad-soft: #3b0d0d;
+          --code-bg: #020617;
+          --shadow: none;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 16px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Cairo", Tahoma, sans-serif;
+        font-size: 17px;
+        line-height: 1.9;
+      }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 28px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 16px 80px;
+      }
+      nav.toc {
+        position: sticky;
+        top: 16px;
+        align-self: start;
+        max-height: calc(100vh - 32px);
+        overflow: auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .toc h2 {
+        font-size: 1rem;
+        margin: 0 0 8px;
+      }
+      .toc a {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 3px 10px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+      }
+      .toc a:hover,
+      .toc a.current {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+      .toc .tick {
+        color: var(--ok);
+      }
+      .toc-progress {
+        height: 8px;
+        background: var(--border);
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 6px 0 2px;
+      }
+      .toc-progress div {
+        height: 100%;
+        width: 0;
+        background: var(--ok);
+        transition: width 0.3s;
+      }
+      .toc small {
+        color: var(--muted);
+      }
+
+      main a {
+        color: var(--primary);
+      }
+      main {
+        min-width: 0;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #fff;
+        border-radius: 20px;
+        padding: 32px 28px;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 2.1rem;
+        line-height: 1.4;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        opacity: 0.92;
+      }
+      .hero .chips span {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+
+      /* ---------- Cards ---------- */
+      section.card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px 26px;
+        margin-bottom: 22px;
+        box-shadow: var(--shadow);
+      }
+      section.card > h2 {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      h3 {
+        font-size: 1.12rem;
+        margin: 22px 0 6px;
+      }
+      .step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        font-size: 1.1rem;
+      }
+      .file {
+        font-family: Consolas, monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 8px;
+        padding: 0 8px;
+        font-size: 0.95rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .chips span {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 99px;
+        padding: 0 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      /* ---------- Callouts ---------- */
+      .note {
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin: 14px 0;
+        border-inline-start: 5px solid;
+      }
+      .note.info {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+      }
+      .note.ok {
+        background: var(--ok-soft);
+        border-color: var(--ok);
+      }
+      .note.warn {
+        background: var(--warn-soft);
+        border-color: var(--warn);
+      }
+      .note.bad {
+        background: var(--bad-soft);
+        border-color: var(--bad);
+      }
+      .note b:first-child {
+        display: block;
+      }
+
+      /* ---------- Code ---------- */
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        background: var(--primary-soft);
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 0.9em;
+      }
+      .code {
+        position: relative;
+        margin: 12px 0;
+      }
+      pre {
+        direction: ltr;
+        text-align: left;
+        background: var(--code-bg);
+        color: var(--code-text);
+        border-radius: 12px;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        margin: 0;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        color: inherit;
+        font-size: inherit;
+      }
+      pre .c {
+        color: var(--code-comment);
+      }
+      .copy {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font: inherit;
+        font-size: 0.75rem;
+        border: none;
+        border-radius: 6px;
+        padding: 2px 10px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        cursor: pointer;
+      }
+      .label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+
+      /* ---------- Lists, tables, details ---------- */
+      ol.todo,
+      ul.check {
+        padding-inline-start: 22px;
+      }
+      ol.todo li,
+      ul.check li {
+        margin: 4px 0;
+      }
+      ul.check {
+        list-style: none;
+        padding: 0;
+      }
+      ul.check li::before {
+        content: "☐ ";
+        color: var(--primary);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        text-align: start;
+        vertical-align: top;
+      }
+      th {
+        background: var(--primary-soft);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px 14px;
+        margin: 8px 0;
+      }
+      details[open] {
+        background: var(--bg);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      .ready {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .yours {
+        color: var(--warn);
+        font-weight: 600;
+      }
+
+      /* ---------- Flow diagram ---------- */
+      .flow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0;
+        direction: ltr;
+      }
+      .flow .box {
+        background: var(--primary-soft);
+        border: 2px solid var(--primary);
+        border-radius: 12px;
+        padding: 8px 16px;
+        text-align: center;
+        font-weight: 700;
+        min-width: 130px;
+      }
+      .flow .box small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        direction: rtl;
+      }
+      .flow .arrow {
+        font-size: 1.5rem;
+        color: var(--primary);
+      }
+
+      /* ---------- Done checkbox ---------- */
+      .done-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: var(--bg);
+        cursor: pointer;
+        font-weight: 600;
+        user-select: none;
+      }
+      .done-box input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--ok);
+      }
+      .done-box:has(input:checked) {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        nav.toc {
+          position: static;
+          max-height: none;
+        }
+        section.card {
+          padding: 20px 16px;
+        }
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+      }
+    
+      .hero {
+        background: linear-gradient(135deg, #f97316, #db2777);
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .shots figure {
+        margin: 0;
+      }
+      .shots img {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        cursor: zoom-in;
+      }
+      .shots figcaption {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .branch {
+        font-family: Consolas, monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        background: var(--ok-soft);
+        color: var(--ok);
+        border-radius: 8px;
+        padding: 0 8px;
+        font-size: 0.9rem;
+      }
+      .points {
+        font-weight: 700;
+        color: var(--primary);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .shots {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- ================= Sidebar ================= -->
+      <nav class="toc" id="toc">
+        <h2>📑 المحتويات</h2>
+        <div class="toc-progress"><div id="tocBar"></div></div>
+        <small id="tocText">أنجزت 0 من 6 مراحل</small>
+        <div id="tocLinks" style="margin-top: 10px">
+          <a href="#intro">👋 ما هو المشروع؟</a>
+          <a href="#different">🆕 ما المختلف هذه المرة؟</a>
+          <a href="#files">📁 الملفات</a>
+          <a href="#api">🌐 الـ API</a>
+          <a href="#html">🧱 عناصر الصفحة</a>
+          <a href="#git">🌿 طريقة العمل بـ Git</a>
+          <a href="#stage0" data-step="0">0. التحضير <span class="tick"></span></a>
+          <a href="#stage1" data-step="1">1. عرض المنتجات <span class="tick"></span></a>
+          <a href="#stage2" data-step="2">2. البحث والفلترة <span class="tick"></span></a>
+          <a href="#stage3" data-step="3">3. تفاصيل المنتج <span class="tick"></span></a>
+          <a href="#stage4" data-step="4">4. السلة <span class="tick"></span></a>
+          <a href="#stage5" data-step="5">5. النشر <span class="tick"></span></a>
+          <a href="#errors">🐞 أخطاء شائعة</a>
+          <a href="#grading">📊 التقييم والتسليم</a>
+          <a href="#bonus">🚀 تحديات إضافية</a>
+          <a href="#words">📖 قاموس الكلمات</a>
+        </div>
+      </nav>
+
+      <main>
+        <!-- ================= Hero ================= -->
+        <header class="hero">
+          <h1>🛍 مشروع MiniShop — آخر مشروع قبل React</h1>
+          <p>
+            متجر إلكتروني صغير يجلب منتجات حقيقية من الإنترنت، فيه بحث وفلترة
+            وسلة مشتريات، وتنشره على الإنترنت برابط تشاركه مع أي شخص.
+          </p>
+          <div class="chips">
+            <span>fetch</span><span>async/await</span><span>DOM</span
+            ><span>Events</span><span>Arrays</span><span>OOP</span
+            ><span>localStorage</span><span>Modules</span><span>Git</span
+            ><span>GitHub Pages</span>
+          </div>
+        </header>
+
+        <!-- ================= Intro ================= -->
+        <section class="card" id="intro">
+          <h2>👋 ما هو المشروع؟</h2>
+          <p>هذا شكل المتجر عندما ينتهي (اضغط على أي صورة لتكبيرها):</p>
+          <div class="shots">
+            <figure>
+              <a href="assets/preview-home.png" target="_blank"
+                ><img src="assets/preview-home.png" alt="الصفحة الرئيسية"
+              /></a>
+              <figcaption>الصفحة الرئيسية</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/preview-details.png" target="_blank"
+                ><img src="assets/preview-details.png" alt="تفاصيل المنتج"
+              /></a>
+              <figcaption>نافذة تفاصيل المنتج</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/preview-cart.png" target="_blank"
+                ><img src="assets/preview-cart.png" alt="السلة"
+              /></a>
+              <figcaption>سلة المشتريات</figcaption>
+            </figure>
+          </div>
+          <p>المستخدم يستطيع:</p>
+          <ul>
+            <li>🛒 تصفّح <b>194 منتجاً</b> حقيقياً من الإنترنت</li>
+            <li>🔍 <b>البحث</b> بالاسم، و<b>الفلترة</b> حسب التصنيف، و<b>الترتيب</b> حسب السعر أو التقييم</li>
+            <li>📄 فتح <b>نافذة تفاصيل</b> المنتج: الوصف والمخزون وآراء المشترين</li>
+            <li>➕ إضافة المنتجات إلى <b>السلة</b> وتغيير الكميات، ورؤية المجموع</li>
+            <li>💾 السلة <b>محفوظة</b>، فلا تضيع عند تحديث الصفحة</li>
+          </ul>
+        </section>
+
+        <!-- ================= Different ================= -->
+        <section class="card" id="different">
+          <h2>🆕 ما المختلف عن TaskFlow؟</h2>
+          <p>في TaskFlow أعطيناك كل دالة وشرحنا لك ماذا تكتب. هذه المرة <b>أنت المبرمج</b> 👨‍💻:</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th></th><th>TaskFlow</th><th>MiniShop</th></tr>
+              <tr><td>HTML و CSS</td><td>جاهزان ✅</td><td>جاهزان ✅</td></tr>
+              <tr><td>ملفات JavaScript</td><td>كل دالة موجودة ومشروحة</td><td>نعطيك <b>المطلوب</b> فقط، وأنت تقرر كيف تكتبه</td></tr>
+              <tr><td><code>ui.js</code> و <code>main.js</code></td><td>شبه جاهزة</td><td><b>الهيكل جاهز</b> (أسماء الدوال والعناصر)، وأنت تكتب داخلها</td></tr>
+              <tr><td>Git</td><td>—</td><td>كل مرحلة في <b>branch</b> و <b>Pull Request</b></td></tr>
+              <tr><td>التسليم</td><td>مجلد مضغوط</td><td><b>رابط GitHub</b> و<b>رابط الموقع</b></td></tr>
+            </table>
+          </div>
+          <div class="note ok">
+            <b>✨ لا تقلق</b>
+            لا يوجد في المشروع أي شيء جديد لم تدرسه. كل ما تحتاجه موجود في
+            دروس الكورس وفي TaskFlow. إذا توقفت فافتح كود TaskFlow، ستجد فيه
+            نفس الأفكار تقريباً (render و Event Delegation و Toast و localStorage...).
+          </div>
+          <div class="note info">
+            <b>🔤 الكلمات الإنجليزية</b>
+            ستجد في آخر الصفحة <a href="#words">📖 قاموساً</a> لكل كلمة في المشروع.
+          </div>
+        </section>
+
+        <!-- ================= Files ================= -->
+        <section class="card" id="files">
+          <h2>📁 الملفات</h2>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الملف</th><th>الحالة</th><th>ماذا يفعل؟</th><th>مفحوص تلقائياً؟</th></tr>
+              <tr><td><span class="file">index.html</span> و <span class="file">style.css</span></td><td class="ready">جاهز ✅</td><td>الصفحة والتصميم. لا تعدّلهما</td><td>—</td></tr>
+              <tr><td><span class="file">assets/</span></td><td class="ready">جاهز ✅</td><td>صور شكل المشروع النهائي</td><td>—</td></tr>
+              <tr><td><span class="file">js/utils.js</span></td><td class="yours">عليك ✍️</td><td><code>formatPrice</code> (و<code>el</code> جاهزة لك)</td><td>✅</td></tr>
+              <tr><td><span class="file">js/api.js</span></td><td class="yours">عليك ✍️</td><td>3 دوال تجلب البيانات من السيرفر</td><td>✅</td></tr>
+              <tr><td><span class="file">js/products.js</span></td><td class="yours">عليك ✍️</td><td><code>filterProducts</code>: البحث والفلترة والترتيب</td><td>✅</td></tr>
+              <tr><td><span class="file">js/storage.js</span></td><td class="yours">عليك ✍️</td><td>الحفظ والقراءة من localStorage</td><td>✅</td></tr>
+              <tr><td><span class="file">js/Cart.js</span></td><td class="yours">عليك ✍️</td><td>كلاس السلة</td><td>✅</td></tr>
+              <tr><td><span class="file">js/ui.js</span></td><td class="yours">عليك ✍️</td><td>كل دوال الرسم (أسماؤها جاهزة، والـ Toast جاهز)</td><td>❌ تفحصه بنفسك</td></tr>
+              <tr><td><span class="file">js/main.js</span></td><td class="yours">عليك ✍️</td><td>الحالة (state) والأحداث (الـ state والعناصر و <code>render()</code> جاهزة)</td><td>❌ تفحصه بنفسك</td></tr>
+              <tr><td><span class="file">tests.html</span></td><td class="ready">جاهز ✅</td><td>يفحص الملفات المعلّمة ✅. لا تعدّله</td><td>—</td></tr>
+            </table>
+          </div>
+          <div class="note warn">
+            <b>⚠️ مهم</b>
+            لا تغيّر <b>أسماء الدوال</b> الموجودة، لأن صفحة الفحص والملفات
+            الأخرى تعتمد عليها. لكن يمكنك إضافة دوال جديدة إذا احتجت.
+          </div>
+
+          <h3>🔢 كيف تعرف ماذا تكتب؟ (TODO المرقّمة)</h3>
+          <p>
+            كل مكان تكتب فيه عليه تعليق <code>TODO</code> برقم: <b>الرقم الأول
+            هو المرحلة</b>، والثاني هو الترتيب. مثلاً <code>TODO 1.3</code> هو
+            ثالث شيء في المرحلة 1.
+          </p>
+          <ul>
+            <li>في VS Code اضغط <code>Ctrl + Shift + F</code> واكتب <code>TODO 1.</code> لترى كل مهام المرحلة 1 في كل الملفات.</li>
+            <li>نفّذها <b>بالترتيب</b>: 1.1 ثم 1.2 ثم 1.3...</li>
+            <li>الأجزاء المكتوب عليها <code>✅ جاهز</code> لا تحتاج تعديلاً.</li>
+          </ul>
+        </section>
+
+        <!-- ================= API ================= -->
+        <section class="card" id="api">
+          <h2>🌐 الـ API (من أين تأتي المنتجات؟)</h2>
+          <p>
+            نستخدم موقع <b>DummyJSON</b>، وهو سيرفر مجاني للتدريب ولا يحتاج
+            تسجيلاً. افتح أي رابط من هذه الروابط في المتصفح لترى البيانات بنفسك 👀
+          </p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الدالة</th><th>الرابط</th><th>ماذا يرجع؟</th></tr>
+              <tr>
+                <td><code>getProducts()</code></td>
+                <td><code>https://dummyjson.com/products?limit=0&amp;select=title,price,thumbnail,category,rating</code></td>
+                <td><code>{ products: [...], total: 194 }</code><br />⚠️ المنتجات داخل <code>products</code></td>
+              </tr>
+              <tr>
+                <td><code>getCategories()</code></td>
+                <td><code>https://dummyjson.com/products/categories</code></td>
+                <td>مصفوفة مباشرة: <code>[{ slug, name, url }, ...]</code></td>
+              </tr>
+              <tr>
+                <td><code>getProduct(id)</code></td>
+                <td><code>https://dummyjson.com/products/1</code></td>
+                <td>منتج واحد بكل تفاصيله</td>
+              </tr>
+            </table>
+          </div>
+          <p class="muted">
+            <code>limit=0</code> تعني "أعطني كل المنتجات"، و<code>select</code> تعني
+            "أعطني هذه الحقول فقط" (حتى يكون التحميل أسرع).
+          </p>
+
+          <h3>شكل منتج واحد في القائمة</h3>
+          <div class="code"><pre><code>{
+  "id": 1,
+  "title": "Essence Mascara Lash Princess",
+  "price": 9.99,
+  "thumbnail": "https://cdn.dummyjson.com/.../thumbnail.webp",
+  "category": "beauty",
+  "rating": 2.56
+}</code></pre></div>
+
+          <h3>شكل منتج بكل تفاصيله (getProduct)</h3>
+          <div class="code"><pre><code>{
+  "id": 1,
+  "title": "Essence Mascara Lash Princess",
+  "description": "The Essence Mascara Lash Princess is a popular mascara...",
+  "category": "beauty",
+  "price": 9.99,
+  "rating": 2.56,
+  "stock": 99,
+  "brand": "Essence",          <span class="c">// ⚠️ بعض المنتجات ليس لها brand</span>
+  "images": ["https://..."],
+  "thumbnail": "https://...",
+  "reviews": [
+    { "rating": 3, "comment": "Would not recommend!", "reviewerName": "Eleanor Collins", ... }
+  ],
+  ... <span class="c">// وحقول أخرى لا نحتاجها</span>
+}</code></pre></div>
+        </section>
+
+        <!-- ================= HTML ================= -->
+        <section class="card" id="html">
+          <h2>🧱 عناصر الصفحة</h2>
+
+          <h3>1) العناصر الموجودة في index.html (الـ id)</h3>
+          <p>هذه كل العناصر التي ستحتاجها في <code>main.js</code> و <code>ui.js</code>:</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الـ id</th><th>ما هو؟</th></tr>
+              <tr><td><code>searchInput</code></td><td>حقل البحث</td></tr>
+              <tr><td><code>categorySelect</code></td><td>قائمة التصنيفات (فيها "All categories" بقيمة <code>all</code>، والباقي تضيفه أنت)</td></tr>
+              <tr><td><code>sortSelect</code></td><td>قائمة الترتيب (قيمها جاهزة: <code>default</code>، <code>price-asc</code>، <code>price-desc</code>، <code>rating</code>)</td></tr>
+              <tr><td><code>resultCount</code></td><td>نص عدد النتائج: <code>194 products</code></td></tr>
+              <tr><td><code>loading</code></td><td>دائرة التحميل (ظاهرة في البداية)</td></tr>
+              <tr><td><code>errorBox</code> / <code>errorText</code> / <code>retryBtn</code></td><td>صندوق الخطأ (مخفي في البداية)، ونص الخطأ، وزر "Try again"</td></tr>
+              <tr><td><code>productGrid</code></td><td>المكان الذي تضع فيه بطاقات المنتجات</td></tr>
+              <tr><td><code>emptyState</code></td><td>رسالة "لا توجد نتائج" (مخفية في البداية)</td></tr>
+              <tr><td><code>cartBtn</code> / <code>cartCount</code></td><td>زر السلة في الأعلى، والرقم البرتقالي عليه</td></tr>
+              <tr><td><code>cart</code> / <code>overlay</code></td><td>لوحة السلة، والخلفية الداكنة خلفها. <b>تظهران بإضافة الكلاس <code>open</code></b></td></tr>
+              <tr><td><code>closeCartBtn</code></td><td>زر ✕ لإغلاق السلة</td></tr>
+              <tr><td><code>cartItems</code></td><td>قائمة <code>&lt;ul&gt;</code> لعناصر السلة</td></tr>
+              <tr><td><code>cartEmpty</code></td><td>رسالة "السلة فارغة"</td></tr>
+              <tr><td><code>cartTotal</code> / <code>checkoutBtn</code></td><td>المجموع، وزر إتمام الشراء</td></tr>
+              <tr><td><code>productDialog</code> / <code>dialogContent</code> / <code>closeDialogBtn</code></td><td>نافذة التفاصيل، والمكان الذي تضع فيه المحتوى، وزر ✕</td></tr>
+              <tr><td><code>toast</code></td><td>الرسالة الصغيرة أسفل الشاشة (نفس TaskFlow: الكلاسات <code>show</code> و <code>error</code>)</td></tr>
+            </table>
+          </div>
+
+          <h3>2) العناصر التي تبنيها أنت بـ JavaScript</h3>
+          <p>أسماء الكلاسات <b>مهمة</b> لأن <code>style.css</code> يعتمد عليها. انسخ الشكل كما هو:</p>
+
+          <p class="label">🃏 بطاقة المنتج (داخل <code>productGrid</code>)</p>
+          <div class="code"><pre><code>&lt;article class="product-card" data-id="1"&gt;
+  &lt;img class="product-image" src="..." alt="..." data-action="details"&gt;
+  &lt;div class="product-info"&gt;
+    &lt;span class="product-category"&gt;beauty&lt;/span&gt;
+    &lt;h3 class="product-title" data-action="details"&gt;Essence Mascara Lash Princess&lt;/h3&gt;
+    &lt;span class="product-rating"&gt;⭐ 2.6&lt;/span&gt;
+    &lt;div class="product-footer"&gt;
+      &lt;span class="product-price"&gt;$9.99&lt;/span&gt;
+      &lt;button class="btn btn-primary" data-action="add"&gt;Add to cart&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></div>
+
+          <p class="label">🛒 عنصر في السلة (داخل <code>cartItems</code>)</p>
+          <div class="code"><pre><code>&lt;li class="cart-item" data-id="1"&gt;
+  &lt;img src="..." alt="..."&gt;
+  &lt;div class="cart-item-info"&gt;
+    &lt;span class="cart-item-title"&gt;Essence Mascara Lash Princess&lt;/span&gt;
+    &lt;span class="cart-item-price"&gt;$9.99&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="qty"&gt;
+    &lt;button data-action="decrease"&gt;−&lt;/button&gt;
+    &lt;span&gt;2&lt;/span&gt;
+    &lt;button data-action="increase"&gt;+&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="remove-btn" data-action="remove"&gt;✕&lt;/button&gt;
+&lt;/li&gt;</code></pre></div>
+
+          <p class="label">📄 تفاصيل المنتج (داخل <code>dialogContent</code>)</p>
+          <div class="code"><pre><code>&lt;div class="details"&gt;
+  &lt;img class="details-image" src="..." alt="..."&gt;
+  &lt;div class="details-info"&gt;
+    &lt;span class="product-category"&gt;beauty&lt;/span&gt;
+    &lt;h2&gt;Essence Mascara Lash Princess&lt;/h2&gt;
+    &lt;p class="details-meta"&gt;Essence · ⭐ 2.6&lt;/p&gt;
+    &lt;p class="details-price"&gt;$9.99&lt;/p&gt;
+    &lt;p&gt;The Essence Mascara Lash Princess is a popular mascara...&lt;/p&gt;
+    &lt;p class="stock"&gt;In stock&lt;/p&gt;   <span class="c">&lt;!-- أو class="stock low" ونص Only 5 left! --&gt;</span>
+    &lt;button class="btn btn-primary" data-action="add" data-id="1"&gt;Add to cart&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="reviews"&gt;
+    &lt;h3&gt;Reviews (3)&lt;/h3&gt;
+    &lt;div class="review"&gt;
+      &lt;div class="review-head"&gt;&lt;strong&gt;Eleanor Collins&lt;/strong&gt;&lt;span&gt;⭐⭐⭐&lt;/span&gt;&lt;/div&gt;
+      &lt;p&gt;Would not recommend!&lt;/p&gt;
+    &lt;/div&gt;
+    <span class="c">&lt;!-- ... تقييم لكل review --&gt;</span>
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+
+          <div class="note info">
+            <b>💡 الدالة el() جاهزة لك في utils.js</b>
+            بدلاً من 3 أسطر (<code>createElement</code> + <code>className</code> +
+            <code>textContent</code>) تكتب سطراً واحداً:
+            <code>el("span", "product-price", "$9.99")</code>. وهي آمنة لأنها تستخدم
+            <code>textContent</code>.
+          </div>
+        </section>
+
+        <!-- ================= Git ================= -->
+        <section class="card" id="git">
+          <h2>🌿 طريقة العمل بـ Git</h2>
+          <p>
+            هكذا يعمل المبرمجون في الشركات: <b>كل ميزة في branch خاص بها</b>، ثم
+            تُدمج في <code>main</code> عن طريق <b>Pull Request</b>. بهذه الطريقة
+            يبقى <code>main</code> دائماً نظيفاً ويعمل.
+          </p>
+
+          <div class="flow">
+            <div class="box">main<small>نسخة تعمل دائماً</small></div>
+            <div class="arrow">→</div>
+            <div class="box">feature/...<small>تكتب الميزة هنا</small></div>
+            <div class="arrow">→</div>
+            <div class="box">Pull Request<small>على GitHub</small></div>
+            <div class="arrow">→</div>
+            <div class="box">Merge<small>ترجع إلى main</small></div>
+          </div>
+
+          <h3>المراحل والـ branches</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>المرحلة</th><th>اسم الـ branch</th></tr>
+              <tr><td>0. التحضير</td><td><span class="branch">main</span> (مباشرة)</td></tr>
+              <tr><td>1. عرض المنتجات</td><td><span class="branch">feature/products</span></td></tr>
+              <tr><td>2. البحث والفلترة</td><td><span class="branch">feature/filters</span></td></tr>
+              <tr><td>3. تفاصيل المنتج</td><td><span class="branch">feature/details</span></td></tr>
+              <tr><td>4. السلة</td><td><span class="branch">feature/cart</span></td></tr>
+              <tr><td>5. النشر</td><td><span class="branch">docs/readme</span></td></tr>
+            </table>
+          </div>
+
+          <h3>🔁 في بداية كل مرحلة</h3>
+          <div class="code"><pre><code>git switch main
+git pull                          <span class="c"># خذ آخر نسخة من GitHub</span>
+git switch -c feature/products    <span class="c"># branch جديد للمرحلة</span></code></pre></div>
+
+          <h3>💾 أثناء العمل: احفظ كثيراً (commit صغير لكل خطوة)</h3>
+          <div class="code"><pre><code>git add .
+git commit -m "Add getProducts function"</code></pre></div>
+          <div class="note info">
+            <b>✍️ رسائل commit جيدة</b>
+            تبدأ بفعل وتشرح <b>ماذا</b> فعلت:
+            <code>Add product cards</code> ، <code>Fix cart total rounding</code> ،
+            <code>Show error when loading fails</code>.<br />
+            ❌ رسائل سيئة: <code>update</code> ، <code>aaa</code> ، <code>done</code>.
+          </div>
+
+          <h3>🚀 في نهاية كل مرحلة</h3>
+          <div class="code"><pre><code>git push -u origin feature/products</code></pre></div>
+          <ol class="todo">
+            <li>افتح الـ repository على GitHub، وستجد زراً أخضر <b>Compare &amp; pull request</b>.</li>
+            <li>اكتب عنواناً واضحاً، وفي الوصف اكتب ماذا أضفت (يمكنك إرفاق صورة).</li>
+            <li>اضغط <b>Create pull request</b> ثم <b>Merge pull request</b>.</li>
+            <li>ارجع لجهازك وحدّث <code>main</code>: <code>git switch main</code> ثم <code>git pull</code>.</li>
+          </ol>
+          <div class="note warn">
+            <b>⚠️ لا تبدأ مرحلة جديدة قبل دمج السابقة</b>
+            وإلا ستعمل على نسخة قديمة وستظهر لك مشاكل (conflicts).
+          </div>
+        </section>
+
+        <!-- ================= Stage 0 ================= -->
+        <section class="card" id="stage0">
+          <h2><span class="step-num">0</span> التحضير <span class="branch">main</span></h2>
+
+          <ol class="todo">
+            <li>
+              انسخ مجلد المشروع إلى مكان <b>خارج</b> مجلد الكورس (مثلاً على سطح
+              المكتب) وسمّه <code>minishop</code>.
+            </li>
+            <li>
+              على GitHub أنشئ repository جديداً اسمه <code>minishop</code> واجعله
+              <b>Public</b> و<b>بدون</b> README.
+            </li>
+            <li>افتح المجلد في VS Code، ثم افتح Git Bash من الـ Terminal واكتب:</li>
+          </ol>
+          <div class="code"><pre><code>git init
+git add .
+git commit -m "Initial commit: starter files"
+git branch -M main
+git remote add origin https://github.com/USERNAME/minishop.git   <span class="c"># ضع اسمك بدل USERNAME</span>
+git push -u origin main</code></pre></div>
+          <ol class="todo" start="4">
+            <li>حدّث صفحة الـ repository على GitHub، ويجب أن تجد ملفاتك هناك ✅</li>
+            <li>افتح <code>index.html</code> بـ <b>Live Server</b>. يجب أن ترى الصفحة مع دائرة تحميل تدور، وهذا طبيعي لأنك لم تكتب أي JavaScript بعد.</li>
+            <li>افتح <code>tests.html</code> بـ Live Server. كل شيء ❌، وهذا طبيعي أيضاً.</li>
+          </ol>
+          <label class="done-box"><input type="checkbox" data-done="0" /> أنهيت مرحلة التحضير 🎉</label>
+        </section>
+
+        <!-- ================= Stage 1 ================= -->
+        <section class="card" id="stage1">
+          <h2><span class="step-num">1</span> عرض المنتجات <span class="branch">feature/products</span></h2>
+          <div class="chips"><span>fetch</span><span>async/await</span><span>try/catch/finally</span><span>DOM</span></div>
+
+          <h3>📝 المطلوب في الملفات</h3>
+          <ul>
+            <li><code>utils.js</code>: <b>TODO 1.1</b> (<code>formatPrice</code>)</li>
+            <li><code>api.js</code>: <b>TODO 1.2</b> (<code>getProducts</code>)</li>
+            <li><code>ui.js</code>: <b>TODO 1.3 ← 1.6</b> (<code>showLoading</code> و <code>showError</code> و <code>createProductCard</code> و <code>renderProducts</code>)</li>
+            <li><code>main.js</code>: <b>TODO 1.7 و 1.8</b> (<code>loadProducts</code> وزر Try again)</li>
+          </ul>
+
+          <h3>✅ ما يجب أن يعمل</h3>
+          <ul class="check">
+            <li>عند فتح الصفحة تظهر دائرة التحميل، ثم تظهر <b>كل المنتجات</b> وتختفي الدائرة</li>
+            <li>كل بطاقة فيها: الصورة، والتصنيف، والاسم، والتقييم برقم واحد بعد الفاصلة (<code>⭐ 2.6</code>)، والسعر (<code>$9.99</code>)، وزر Add to cart (لا يعمل بعد)</li>
+            <li>يظهر عدد المنتجات: <code>194 products</code></li>
+            <li>اقطع الإنترنت وحدّث الصفحة: تختفي دائرة التحميل ويظهر صندوق الخطأ برسالة واضحة</li>
+            <li>أرجع الإنترنت واضغط <b>Try again</b>: تظهر المنتجات بدون تحديث الصفحة</li>
+            <li><code>tests.html</code>: كل اختبارات <b>المرحلة 1</b> ✅</li>
+          </ul>
+
+          <h3>💡 تلميحات</h3>
+          <details>
+            <summary>كيف أُخفي عنصراً أو أُظهره؟</summary>
+            <p>
+              العناصر <code>loading</code> و <code>errorBox</code> و
+              <code>emptyState</code> تستخدم الخاصية <code>hidden</code>. جرّب في
+              الـ Console:
+              <code>document.getElementById("loading").hidden = true</code>
+            </p>
+          </details>
+          <details>
+            <summary>متى أخفي دائرة التحميل؟</summary>
+            <p>
+              في الحالتين: إذا نجح التحميل وإذا فشل. أي جزء من
+              <code>try / catch</code> يعمل في الحالتين دائماً؟ وزر Try again لا
+              يحتاج كوداً جديداً، بل يستدعي نفس <code>loadProducts</code>.
+            </p>
+          </details>
+          <details>
+            <summary>الصفحة بطيئة بسبب 194 صورة؟</summary>
+            <p>
+              أضف للصورة <code>loading = "lazy"</code>. المتصفح عندها يحمّل الصورة
+              فقط عندما تقترب من الظهور على الشاشة.
+            </p>
+          </details>
+          <details>
+            <summary>المنتجات لا تظهر بعد التحميل؟</summary>
+            <p>
+              الدالة <code>render()</code> الجاهزة في <code>main.js</code> ترسم
+              من <code>state.products</code>. هل حفظت المنتجات فيه قبل أن
+              تستدعيها؟
+            </p>
+          </details>
+
+          <p>🌿 <b>في النهاية:</b> push ثم Pull Request ثم Merge.</p>
+          <label class="done-box"><input type="checkbox" data-done="1" /> أنهيت المرحلة 1 🎉</label>
+        </section>
+
+        <!-- ================= Stage 2 ================= -->
+        <section class="card" id="stage2">
+          <h2><span class="step-num">2</span> البحث والفلترة والترتيب <span class="branch">feature/filters</span></h2>
+          <div class="chips"><span>filter</span><span>sort</span><span>switch</span><span>Events</span></div>
+
+          <h3>📝 المطلوب في الملفات</h3>
+          <ul>
+            <li><code>api.js</code>: <b>TODO 2.1</b> (<code>getCategories</code>)</li>
+            <li><code>products.js</code>: <b>TODO 2.2</b> (<code>filterProducts</code>)</li>
+            <li><code>ui.js</code>: <b>TODO 2.3</b> (<code>renderCategories</code>)</li>
+            <li><code>main.js</code>: <b>TODO 2.4 و 2.5</b> (<code>loadCategories</code> وأحداث البحث والتصنيف والترتيب)</li>
+          </ul>
+
+          <h3>✅ ما يجب أن يعمل</h3>
+          <ul class="check">
+            <li>قائمة التصنيفات فيها كل التصنيفات من السيرفر (القيمة <code>slug</code> والنص <code>name</code>)</li>
+            <li>اختيار تصنيف ← تظهر منتجاته فقط</li>
+            <li>الكتابة في البحث ← النتائج تتغير مع كل حرف</li>
+            <li>اختيار ترتيب ← المنتجات تترتب</li>
+            <li>الثلاثة تعمل <b>معاً</b>: مثلاً "laptops" + بحث "mac" + "Price: High to Low"</li>
+            <li>عدد النتائج يتغير: <code>5 products</code></li>
+            <li>بحث عن شيء غير موجود ← تظهر رسالة <code>emptyState</code></li>
+            <li>إذا فشل تحميل التصنيفات يبقى المتجر يعمل (التصنيفات ليست ضرورية)</li>
+            <li><code>tests.html</code>: كل اختبارات <b>المرحلة 2</b> ✅</li>
+          </ul>
+
+          <h3>💡 تلميحات</h3>
+          <details>
+            <summary>أي حدث أستخدم مع &lt;select&gt;؟</summary>
+            <p>الحدث <code>change</code>: يعمل عندما يختار المستخدم قيمة جديدة. والقيمة المختارة في <code>.value</code>.</p>
+          </details>
+          <details>
+            <summary>كيف أرتب الأرقام بـ sort؟</summary>
+            <p>
+              <code>sort</code> تحتاج دالة مقارنة: إذا رجعت رقماً سالباً فالأول قبل
+              الثاني. جرّب في الـ Console:
+              <code>[30, 5, 100].sort((a, b) =&gt; a - b)</code>. ثم اعكسها.
+            </p>
+          </details>
+          <details>
+            <summary>اختبار "لا تغيّر المصفوفة الأصلية" فشل؟</summary>
+            <p>
+              <code>sort</code> تغيّر المصفوفة نفسها! لكن <code>filter</code>
+              ترجع مصفوفة <b>جديدة</b> دائماً. فكّر: هل ترتب المصفوفة الأصلية أم
+              نتيجة الـ filter؟
+            </p>
+          </details>
+          <details>
+            <summary>ماذا يفعل كل حدث؟</summary>
+            <p>
+              نفس فكرة TaskFlow: كل حدث يغيّر قيمة واحدة في الـ <code>state</code>
+              ثم يستدعي <code>render()</code> الجاهزة، وهي تهتم بالباقي (الفلترة
+              والرسم).
+            </p>
+          </details>
+
+          <p>🌿 <b>في النهاية:</b> push ثم Pull Request ثم Merge.</p>
+          <label class="done-box"><input type="checkbox" data-done="2" /> أنهيت المرحلة 2 🎉</label>
+        </section>
+
+        <!-- ================= Stage 3 ================= -->
+        <section class="card" id="stage3">
+          <h2><span class="step-num">3</span> نافذة تفاصيل المنتج <span class="branch">feature/details</span></h2>
+          <div class="chips"><span>Event Delegation</span><span>dataset</span><span>async/await</span><span>&lt;dialog&gt;</span></div>
+
+          <h3>📝 المطلوب في الملفات</h3>
+          <ul>
+            <li><code>api.js</code>: <b>TODO 3.1</b> (<code>getProduct</code>)</li>
+            <li><code>ui.js</code>: <b>TODO 3.2 و 3.3</b> (<code>renderDetailsMessage</code> و <code>renderProductDetails</code>)</li>
+            <li><code>main.js</code>: <b>TODO 3.4 ← 3.6</b> (<code>openDetails</code> وأحداث الفتح والإغلاق)</li>
+          </ul>
+
+          <h3>عنصر &lt;dialog&gt;</h3>
+          <p>نافذة التفاصيل عنصر HTML جاهز اسمه <code>&lt;dialog&gt;</code>. كل ما تحتاج معرفته عنه 3 أشياء:</p>
+          <div class="code"><pre><code>dialog.showModal();   <span class="c">// تفتح النافذة (والخلفية تصبح داكنة)</span>
+dialog.close();       <span class="c">// تغلقها</span>
+<span class="c">// زر Esc يغلقها تلقائياً بدون أي كود 🎉</span></code></pre></div>
+
+          <h3>✅ ما يجب أن يعمل</h3>
+          <ul class="check">
+            <li>الضغط على <b>صورة</b> المنتج أو <b>اسمه</b> يفتح النافذة</li>
+            <li>تظهر كلمة <code>Loading...</code> داخل النافذة أولاً، ثم التفاصيل</li>
+            <li>التفاصيل فيها: الصورة الكبيرة (أول صورة في <code>images</code>)، والتصنيف، والاسم، والماركة مع التقييم، والسعر، والوصف، وحالة المخزون، وزر Add to cart، وكل التقييمات (الاسم + نجوم بعدد التقييم + التعليق)</li>
+            <li>المخزون: إذا كان أقل من 10 يظهر <code>Only 5 left!</code> بالأحمر (كلاس <code>stock low</code>)، وإلا <code>In stock</code></li>
+            <li>منتج بدون ماركة لا يظهر <code>undefined</code></li>
+            <li>الإغلاق يعمل بـ 3 طرق: زر ✕، وزر Esc، والضغط <b>خارج</b> الصندوق الأبيض</li>
+            <li>إذا فشل التحميل تظهر رسالة خطأ داخل النافذة</li>
+            <li><code>tests.html</code>: كل اختبارات <b>المرحلة 3</b> ✅</li>
+          </ul>
+
+          <h3>💡 تلميحات</h3>
+          <details>
+            <summary>مستمع واحد لكل البطاقات؟</summary>
+            <p>
+              نعم! Event Delegation على <code>productGrid</code> مثل TaskFlow.
+              الصورة والاسم عليهما <code>data-action="details"</code>، والبطاقة
+              عليها <code>data-id</code>. هذا المستمع نفسه ستستخدمه لزر Add to cart
+              في المرحلة 4.
+            </p>
+          </details>
+          <details>
+            <summary>كيف أعرف أن المستخدم ضغط خارج الصندوق؟</summary>
+            <p>
+              عندما تضغط على الخلفية الداكنة فإن <code>event.target</code> يكون
+              عنصر الـ <code>dialog</code> نفسه، وليس شيئاً داخله. جرّب
+              <code>console.log(event.target)</code> واضغط في أماكن مختلفة.
+            </p>
+          </details>
+          <details>
+            <summary>النجوم ⭐⭐⭐ حسب الرقم؟</summary>
+            <p>ابحث عن دالة النصوص <code>repeat</code>: <code>"ab".repeat(3)</code></p>
+          </details>
+
+          <p>🌿 <b>في النهاية:</b> push ثم Pull Request ثم Merge.</p>
+          <label class="done-box"><input type="checkbox" data-done="3" /> أنهيت المرحلة 3 🎉</label>
+        </section>
+
+        <!-- ================= Stage 4 ================= -->
+        <section class="card" id="stage4">
+          <h2><span class="step-num">4</span> سلة المشتريات <span class="branch">feature/cart</span></h2>
+          <div class="chips"><span>class</span><span>#private</span><span>getter</span><span>reduce</span><span>localStorage</span></div>
+
+          <h3>📝 المطلوب في الملفات</h3>
+          <ul>
+            <li><code>storage.js</code>: <b>TODO 4.1 و 4.2</b> (<code>loadData</code> و <code>saveData</code>)</li>
+            <li><code>Cart.js</code>: <b>TODO 4.3</b> (الكلاس كاملاً، والمطلوب مكتوب في الملف)</li>
+            <li><code>ui.js</code>: <b>TODO 4.4 ← 4.6</b> (<code>createCartItem</code> و <code>renderCart</code> و <code>toggleCart</code>)</li>
+            <li><code>main.js</code>: <b>TODO 4.7 ← 4.11</b> (<code>addToCart</code> وأحداث السلة)</li>
+          </ul>
+          <div class="note info">
+            <b>💡 ابدأ بالكلاس</b>
+            اكتب <code>Cart.js</code> وافحصه في <code>tests.html</code> حتى يصبح كله
+            ✅، وبعدها اربطه بالصفحة. هكذا تعرف أن أي مشكلة لاحقة في الواجهة
+            وليست في الكلاس.
+          </div>
+
+          <h3>✅ ما يجب أن يعمل</h3>
+          <ul class="check">
+            <li>زر Add to cart في البطاقة <b>وفي نافذة التفاصيل</b> يضيف المنتج، ويظهر toast: <code>🛒 Added "..."</code>. عند الإضافة من النافذة <b>أغلقها</b> أولاً (انظر التلميحات)</li>
+            <li>الرقم على زر السلة يساوي عدد القطع (منتج × 2 = 2)</li>
+            <li>زر السلة يفتح اللوحة، وزر ✕ أو الضغط على الخلفية الداكنة يغلقها</li>
+            <li>كل عنصر فيه: الصورة، والاسم، والسعر، والكمية مع − و +، وزر ✕</li>
+            <li>− عندما الكمية 1 يحذف المنتج</li>
+            <li>المجموع صحيح ويتغير مع كل تغيير</li>
+            <li>السلة الفارغة: تظهر رسالة <code>cartEmpty</code> وزر Checkout معطّل (<code>disabled</code>)</li>
+            <li>Checkout: يسأل للتأكيد (<code>confirm</code>)، ثم يفرغ السلة ويغلقها ويظهر toast شكر</li>
+            <li>حدّث الصفحة: السلة <b>ما زالت موجودة</b> بنفس الكميات</li>
+            <li><code>tests.html</code>: كل اختبارات <b>المرحلة 4</b> ✅ (وبذلك كل الاختبارات 🏆)</li>
+          </ul>
+
+          <h3>💡 تلميحات</h3>
+          <details>
+            <summary>المنتج لا يُضاف أو يُضاف undefined؟</summary>
+            <p>
+              <code>dataset</code> يرجع <b>نصاً</b> دائماً (<code>"5"</code>)، أما
+              <code>id</code> في المنتجات فهو <b>رقم</b> (<code>5</code>). و
+              <code>"5" === 5</code> تساوي <code>false</code>! حوّل النص لرقم قبل
+              البحث.
+            </p>
+          </details>
+          <details>
+            <summary>المجموع يظهر 0.30000000000000004؟</summary>
+            <p>
+              هذه مشكلة معروفة في كل لغات البرمجة مع الكسور. الحل: قرّب المجموع
+              لرقمين بعد الفاصلة (فكّر: اضرب في 100، ثم <code>Math.round</code>، ثم
+              اقسم على 100).
+            </p>
+          </details>
+          <details>
+            <summary>الـ toast لا يظهر بوضوح عند الإضافة من النافذة؟</summary>
+            <p>
+              نافذة <code>&lt;dialog&gt;</code> المفتوحة بـ <code>showModal()</code> تكون
+              <b>فوق كل شيء</b> في الصفحة، مهما كانت قيمة <code>z-index</code>. لذلك
+              يظهر الـ toast خلف الخلفية الداكنة. الحل البسيط: أغلق النافذة ثم أضف.
+            </p>
+          </details>
+          <details>
+            <summary>لماذا items ترجع نسخة؟</summary>
+            <p>
+              لو أرجعت المصفوفة الخاصة نفسها، يستطيع أي كود خارج الكلاس أن يعدّلها
+              بـ <code>push</code> بدون حفظ، فتصبح السلة على الشاشة مختلفة عن
+              المحفوظة. Spread <code>[...]</code> يصنع نسخة.
+            </p>
+          </details>
+          <details>
+            <summary>كيف أحدّث الصفحة بعد كل تغيير في السلة؟</summary>
+            <p>
+              نفس الفكرة: <code>renderCart(cart)</code> ترسم السلة كاملة. استدعِها
+              بعد أي تغيير في السلة. واستدعاؤها عند فتح الصفحة موجود لك في آخر
+              <code>main.js</code>.
+            </p>
+          </details>
+
+          <p>🌿 <b>في النهاية:</b> push ثم Pull Request ثم Merge.</p>
+          <label class="done-box"><input type="checkbox" data-done="4" /> أنهيت المرحلة 4 🎉</label>
+        </section>
+
+        <!-- ================= Stage 5 ================= -->
+        <section class="card" id="stage5">
+          <h2><span class="step-num">5</span> النشر على الإنترنت <span class="branch">docs/readme</span></h2>
+
+          <h3>1) اكتب README.md</h3>
+          <p>
+            هو أول شيء يراه أي شخص يفتح الـ repository الخاص بك (مثل صاحب العمل!).
+            افتح ملف <code>README.md</code> واملأه:
+          </p>
+          <ul>
+            <li>اسم المشروع ووصف بسطر واحد</li>
+            <li>صورة للمشروع (يمكنك استخدام صور <code>assets/</code> أو أخذ صورة لعملك)</li>
+            <li>رابط الموقع المنشور (من الخطوة التالية)</li>
+            <li>قائمة المميزات، والتقنيات المستخدمة</li>
+            <li>اسمك 😎</li>
+          </ul>
+
+          <h3>2) فعّل GitHub Pages</h3>
+          <ol class="todo">
+            <li>بعد دمج الـ Pull Request، افتح الـ repository على GitHub ← <b>Settings</b> ← <b>Pages</b>.</li>
+            <li>في <b>Source</b> اختر <b>Deploy from a branch</b>، ثم <b>main</b> و <b>/(root)</b>، ثم <b>Save</b>.</li>
+            <li>انتظر دقيقة أو اثنتين، وحدّث الصفحة، وسيظهر الرابط:<br /><code>https://USERNAME.github.io/minishop/</code></li>
+            <li>افتح الرابط <b>من هاتفك</b> وتأكد أن كل شيء يعمل 📱</li>
+            <li>أضف الرابط في README، ثم commit و push (يمكنك فعلها مباشرة على <code>main</code>).</li>
+          </ol>
+          <div class="note ok">
+            <b>🎉 مبروك!</b>
+            مشروعك الآن على الإنترنت، ويمكنك مشاركته مع أي شخص في العالم.
+          </div>
+          <label class="done-box"><input type="checkbox" data-done="5" /> نشرت المشروع 🚀</label>
+        </section>
+
+        <!-- ================= Common errors ================= -->
+        <section class="card" id="errors">
+          <h2>🐞 أخطاء شائعة وحلولها</h2>
+          <div class="table-wrap">
+            <table>
+              <tr><th>ماذا ترى؟</th><th>السبب والحل</th></tr>
+              <tr><td>الصفحة لا تعمل وفي الـ Console كلمة <code>CORS</code></td><td>افتحها بـ <b>Live Server</b></td></tr>
+              <tr><td>دائرة التحميل تدور للأبد</td><td>لم تُخفِها بعد التحميل، أو يوجد خطأ أحمر في الـ Console أوقف الكود</td></tr>
+              <tr><td><code>products.map is not a function</code></td><td>ربما أرجعت الـ object كاملاً بدل <code>data.products</code></td></tr>
+              <tr><td>الضغط على المنتج لا يجده (<code>undefined</code>)</td><td><code>dataset</code> نص والـ <code>id</code> رقم. حوّل بـ <code>Number()</code></td></tr>
+              <tr><td>الترتيب يفسد ترتيب "Default"</td><td><code>sort</code> غيّرت المصفوفة الأصلية في الـ state</td></tr>
+              <tr><td>المجموع <code>$0.30000000000000004</code></td><td>قرّب لرقمين بعد الفاصلة (انظر تلميحات المرحلة 4)</td></tr>
+              <tr><td><code>does not provide an export named ...</code></td><td>نسيت <code>export</code>، أو الاسم مختلف (الحروف الكبيرة مهمة)</td></tr>
+              <tr><td>صفحة GitHub Pages تظهر 404</td><td>انتظر دقيقتين. تأكد أن <code>index.html</code> في <b>أول</b> المجلد وليس داخل مجلد آخر</td></tr>
+              <tr><td>الموقع المنشور قديم</td><td>هل دمجت الـ Pull Request؟ Pages ينشر <code>main</code> فقط</td></tr>
+              <tr><td><code>! [rejected] ... (fetch first)</code></td><td>يوجد شيء على GitHub غير موجود عندك: <code>git pull</code> ثم <code>git push</code></td></tr>
+              <tr><td>السلة القديمة تُفسد التجربة</td><td>في الـ Console: <code>localStorage.clear()</code></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= Grading ================= -->
+        <section class="card" id="grading">
+          <h2>📊 التقييم والتسليم</h2>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الجزء</th><th>الدرجة</th></tr>
+              <tr><td>عرض المنتجات + التحميل + الخطأ (المرحلة 1)</td><td class="points">20</td></tr>
+              <tr><td>البحث + الفلترة + الترتيب (المرحلة 2)</td><td class="points">20</td></tr>
+              <tr><td>نافذة التفاصيل (المرحلة 3)</td><td class="points">15</td></tr>
+              <tr><td>السلة + الحفظ (المرحلة 4)</td><td class="points">25</td></tr>
+              <tr><td>Git: branch لكل مرحلة، و4 Pull Requests على الأقل، ورسائل commit واضحة</td><td class="points">10</td></tr>
+              <tr><td>النشر على GitHub Pages + README</td><td class="points">5</td></tr>
+              <tr><td>جودة الكود: منظم، وأسماء واضحة، ولا أخطاء في الـ Console</td><td class="points">5</td></tr>
+              <tr><th>المجموع</th><th class="points">100</th></tr>
+            </table>
+          </div>
+
+          <h3>📦 ماذا تسلّم؟</h3>
+          <p>رابطان فقط:</p>
+          <ol class="todo">
+            <li>رابط الـ repository: <code>https://github.com/USERNAME/minishop</code></li>
+            <li>رابط الموقع: <code>https://USERNAME.github.io/minishop/</code></li>
+          </ol>
+
+          <h3>✅ قبل التسليم</h3>
+          <ul class="check">
+            <li><code>tests.html</code> تقول 🏆 <b>29 / 29</b></li>
+            <li>جرّبت كل نقاط "ما يجب أن يعمل" في المراحل 1 إلى 4</li>
+            <li>لا أخطاء حمراء في الـ Console</li>
+            <li>الموقع المنشور يعمل على الهاتف</li>
+            <li>في GitHub ← تبويب <b>Pull requests</b> ← <b>Closed</b>: تظهر طلباتك المدمجة</li>
+            <li>حذفت أي <code>console.log</code> كتبته للتجربة</li>
+          </ul>
+        </section>
+
+        <!-- ================= Bonus ================= -->
+        <section class="card" id="bonus">
+          <h2>🚀 تحديات إضافية (اختيارية)</h2>
+          <p class="muted">كل تحدٍّ في branch خاص به وبـ Pull Request، مثل باقي المشروع.</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الصعوبة</th><th>التحدي</th></tr>
+              <tr><td>⭐</td><td>حركة "قفزة" للرقم على زر السلة عند الإضافة (الكلاس <code>bump</code> جاهز في CSS)</td></tr>
+              <tr><td>⭐</td><td>زر "Clear cart" في السلة</td></tr>
+              <tr><td>⭐</td><td>زر Add to cart يتغير لـ "✓ Added" لثانية واحدة بعد الضغط</td></tr>
+              <tr><td>⭐⭐</td><td><b>المفضلة ❤️</b>: زر قلب على كل بطاقة، ومحفوظة في localStorage، وخيار "Favorites only"</td></tr>
+              <tr><td>⭐⭐</td><td>عرض <b>الخصم</b>: السعر القديم مشطوب والسعر الجديد (أضف <code>discountPercentage</code> إلى <code>select</code>)</td></tr>
+              <tr><td>⭐⭐</td><td>تذكّر آخر تصنيف وترتيب اختارهما المستخدم بعد تحديث الصفحة</td></tr>
+              <tr><td>⭐⭐⭐</td><td><b>Load more</b>: اعرض 20 منتجاً فقط، وزر يعرض 20 أخرى</td></tr>
+              <tr><td>⭐⭐⭐</td><td>فلتر <b>نطاق السعر</b>: من / إلى</td></tr>
+              <tr><td>⭐⭐⭐</td><td>لا تسمح بكمية أكبر من المخزون (<code>stock</code>)</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= Glossary ================= -->
+        <section class="card" id="words">
+          <h2>📖 قاموس الكلمات</h2>
+          <div class="table-wrap">
+            <table>
+              <tr><th>الكلمة</th><th>المعنى</th><th>الكلمة</th><th>المعنى</th></tr>
+              <tr><td><code>shop</code></td><td>متجر</td><td><code>product</code></td><td>منتج</td></tr>
+              <tr><td><code>cart</code></td><td>سلة المشتريات</td><td><code>checkout</code></td><td>إتمام الشراء</td></tr>
+              <tr><td><code>add to cart</code></td><td>أضف إلى السلة</td><td><code>quantity</code></td><td>الكمية</td></tr>
+              <tr><td><code>increase / decrease</code></td><td>زيادة / إنقاص</td><td><code>remove / clear</code></td><td>احذف / أفرغ</td></tr>
+              <tr><td><code>price</code></td><td>السعر</td><td><code>total</code></td><td>المجموع</td></tr>
+              <tr><td><code>category</code></td><td>تصنيف</td><td><code>slug</code></td><td>اسم مختصر يُستخدم في الكود والروابط</td></tr>
+              <tr><td><code>sort</code></td><td>ترتيب</td><td><code>asc / desc</code></td><td>تصاعدي / تنازلي</td></tr>
+              <tr><td><code>rating</code></td><td>التقييم</td><td><code>review</code></td><td>رأي مشترٍ</td></tr>
+              <tr><td><code>stock</code></td><td>المخزون (الكمية المتوفرة)</td><td><code>in stock / left</code></td><td>متوفر / متبقٍّ</td></tr>
+              <tr><td><code>brand</code></td><td>الماركة</td><td><code>description</code></td><td>الوصف</td></tr>
+              <tr><td><code>thumbnail</code></td><td>صورة مصغّرة</td><td><code>details</code></td><td>التفاصيل</td></tr>
+              <tr><td><code>dialog</code></td><td>نافذة منبثقة</td><td><code>overlay</code></td><td>طبقة داكنة فوق الصفحة</td></tr>
+              <tr><td><code>loading</code></td><td>جاري التحميل</td><td><code>retry / try again</code></td><td>حاول مرة أخرى</td></tr>
+              <tr><td><code>result count</code></td><td>عدد النتائج</td><td><code>empty</code></td><td>فارغ</td></tr>
+              <tr><td><code>fallback</code></td><td>قيمة احتياطية</td><td><code>badge</code></td><td>الرقم الصغير فوق الزر</td></tr>
+              <tr><td><code>feature</code></td><td>ميزة</td><td><code>deploy</code></td><td>نشر على الإنترنت</td></tr>
+              <tr><td><code>repository</code></td><td>مستودع المشروع على GitHub</td><td><code>merge</code></td><td>دمج</td></tr>
+            </table>
+          </div>
+          <p style="text-align: center; margin-top: 24px">
+            آخر خطوة قبل React 💪 أنت جاهز!
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // --- Progress checkboxes (saved in this browser) ---
+      const KEY = "minishop-guide-progress";
+      const boxes = document.querySelectorAll("[data-done]");
+      let done = [];
+      try {
+        done = JSON.parse(localStorage.getItem(KEY)) || [];
+      } catch {}
+
+      function updateProgress() {
+        document.getElementById("tocBar").style.width = (done.length / boxes.length) * 100 + "%";
+        document.getElementById("tocText").textContent = `أنجزت ${done.length} من ${boxes.length} مراحل`;
+        document.querySelectorAll("[data-step]").forEach((link) => {
+          link.querySelector(".tick").textContent = done.includes(link.dataset.step) ? "✔" : "";
+        });
+      }
+
+      boxes.forEach((box) => {
+        box.checked = done.includes(box.dataset.done);
+        box.addEventListener("change", () => {
+          done = box.checked
+            ? [...done, box.dataset.done]
+            : done.filter((step) => step !== box.dataset.done);
+          try {
+            localStorage.setItem(KEY, JSON.stringify(done));
+          } catch {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      // --- Copy buttons on code blocks ---
+      document.querySelectorAll(".code").forEach((block) => {
+        const button = document.createElement("button");
+        button.className = "copy";
+        button.textContent = "نسخ";
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(block.querySelector("pre").innerText);
+            button.textContent = "✔ تم";
+          } catch {
+            button.textContent = "✖";
+          }
+          setTimeout(() => (button.textContent = "نسخ"), 1500);
+        });
+        block.append(button);
+      });
+
+      // --- Highlight current section in the sidebar ---
+      const links = [...document.querySelectorAll("#tocLinks a")];
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((a) =>
+              a.classList.toggle("current", a.getAttribute("href") === "#" + entry.target.id),
+            );
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+      document.querySelectorAll("section.card").forEach((s) => observer.observe(s));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html
+  lang="ar"
+  dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>فحص الحل</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --ok: #16a34a;
+        --ok-bg: #dcfce7;
+        --bad: #dc2626;
+        --bad-bg: #fee2e2;
+        --code-bg: #f8fafc;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --card: #111827;
+          --text: #e5e7eb;
+          --muted: #94a3b8;
+          --border: #1f2937;
+          --primary: #818cf8;
+          --ok: #4ade80;
+          --ok-bg: #052e16;
+          --bad: #f87171;
+          --bad-bg: #3b0d0d;
+          --code-bg: #0f172a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Cairo", Tahoma, sans-serif;
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 4px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .bar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      button {
+        font: inherit;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 22px;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      .summary {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .step {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+      }
+      .step-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        font-weight: 700;
+      }
+      .badge {
+        font-size: 0.85rem;
+        padding: 2px 10px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .badge.ok {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .badge.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+      }
+      li {
+        padding: 6px 0;
+        border-top: 1px dashed var(--border);
+      }
+      .err {
+        display: block;
+        margin-top: 4px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--code-bg);
+        color: var(--bad);
+        font-size: 0.9rem;
+      }
+      .err code {
+        direction: ltr;
+        unicode-bidi: isolate;
+        font-family: Consolas, monospace;
+      }
+      .hint {
+        display: block;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      code {
+        font-family: Consolas, monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🧪 فحص الحل</h1>
+      <p class="muted">
+        هذه الصفحة تفحص ملفاتك تلقائياً. اضغط الزر بعد كل مرحلة تنهيها.<br />
+        ⚠️ افتحها بـ <b>Live Server</b> مثل index.html تماماً. الواجهة
+        (ui.js و main.js) تفحصها بنفسك من قائمة "ما يجب أن يعمل" في دليل
+        المشروع.
+      </p>
+
+      <div class="bar">
+        <button id="runBtn">▶ شغّل الفحص</button>
+        <span
+          class="summary"
+          id="summary"></span>
+      </div>
+
+      <div id="results"></div>
+    </div>
+
+    <script type="module">
+      import { steps, STORAGE_KEY } from "./tests/tests.js";
+
+      const runBtn = document.getElementById("runBtn");
+      const results = document.getElementById("results");
+      const summary = document.getElementById("summary");
+
+      // ترجمة الأخطاء المشهورة لتلميح بالعربية
+      function arabicHint(message) {
+        if (message.includes("Cannot read properties of undefined"))
+          return "قيمة undefined — غالباً دالة لم تكتمل بعد أو نسيت return.";
+        if (message.includes("is not a function"))
+          return "الدالة غير موجودة بعد — تأكد من اسمها وأنك كتبتها.";
+        if (message.includes("is not a constructor"))
+          return "الكلاس غير صحيح — تأكد من export class.";
+        if (message.includes("Failed to fetch"))
+          return "لا يوجد اتصال بالإنترنت، أو الرابط خاطئ.";
+        if (message.includes("before initialization"))
+          return "تستخدم متغيراً قبل تعريفه.";
+        if (message.includes("Private field"))
+          return "تأكد أنك عرّفت الحقل الخاص #completed أعلى الكلاس.";
+        if (message.includes("Must call super"))
+          return "نسيت super(message) داخل الـ constructor.";
+        if (message.includes("timeout"))
+          return "الاختبار أخذ وقتاً طويلاً جداً.";
+        return "";
+      }
+
+      function withTimeout(promise, ms) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("timeout")), ms),
+          ),
+        ]);
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function errorBox(message) {
+        const box = el("span", "err");
+        box.append("❗ ", el("code", "", message));
+        const hint = arabicHint(message);
+        if (hint) box.append(el("span", "hint", "💡 " + hint));
+        return box;
+      }
+
+      async function runAll() {
+        runBtn.disabled = true;
+        results.replaceChildren();
+        summary.textContent = "⏳ جاري الفحص...";
+
+        // لا نريد أن نمسح مهامك الحقيقية — نحفظها ونرجعها في النهاية
+        const backup = localStorage.getItem(STORAGE_KEY);
+        let passed = 0;
+        let total = 0;
+
+        for (const step of steps) {
+          const card = el("section", "step");
+          const head = el("div", "step-head");
+          const badge = el("span", "badge");
+          head.append(
+            el("span", "", `المرحلة ${step.step}: ${step.title}`),
+            badge,
+          );
+          const list = el("ul");
+          card.append(head, list);
+          results.append(card);
+
+          let stepPassed = 0;
+          total += step.tests.length;
+
+          let mod;
+          try {
+            mod = await step.load();
+          } catch (error) {
+            badge.className = "badge bad";
+            badge.textContent = "لا يعمل";
+            const li = el(
+              "li",
+              "",
+              "❌ لم نستطع تحميل الملف — يوجد خطأ في كتابة الكود (Syntax Error).",
+            );
+            li.append(
+              el("span", "hint", "افتح الـ Console (F12) لترى رقم السطر."),
+            );
+            li.append(errorBox(error.message));
+            list.append(li);
+            continue;
+          }
+
+          for (const t of step.tests) {
+            const li = el("li");
+            try {
+              await withTimeout(
+                Promise.resolve().then(() => t.run(mod)),
+                8000,
+              );
+              li.textContent = "✅ " + t.name;
+              stepPassed++;
+            } catch (error) {
+              li.textContent = "❌ " + t.name;
+              li.append(errorBox(error.message));
+            }
+            list.append(li);
+          }
+
+          passed += stepPassed;
+          const done = stepPassed === step.tests.length;
+          badge.className = "badge " + (done ? "ok" : "bad");
+          badge.textContent = done
+            ? "🎉 مكتملة"
+            : `${stepPassed} / ${step.tests.length}`;
+        }
+
+        if (backup === null) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, backup);
+
+        summary.textContent =
+          passed === total
+            ? `🏆 ممتاز! نجح كل شيء (${passed} / ${total})`
+            : `نجح ${passed} من ${total}`;
+        runBtn.disabled = false;
+      }
+
+      runBtn.addEventListener("click", runAll);
+    </script>
+  </body>
+</html>

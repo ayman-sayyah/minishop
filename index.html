@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniShop</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <!-- ===== Header ===== -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="./" class="logo">🛍 MiniShop</a>
+
+        <input
+          type="search"
+          id="searchInput"
+          class="search"
+          placeholder="🔍 Search products..."
+        />
+
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ===== Toolbar ===== -->
+      <section class="toolbar">
+        <select id="categorySelect" aria-label="Category">
+          <option value="all">All categories</option>
+          <!-- More options are added by JavaScript -->
+        </select>
+
+        <select id="sortSelect" aria-label="Sort">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top rated</option>
+        </select>
+
+        <p class="result-count" id="resultCount"></p>
+      </section>
+
+      <!-- ===== Loading / Error ===== -->
+      <div class="status" id="loading">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+      </div>
+
+      <div class="status error" id="errorBox" hidden>
+        <p>😕 <span id="errorText">Something went wrong.</span></p>
+        <button class="btn btn-primary" id="retryBtn">Try again</button>
+      </div>
+
+      <!-- ===== Products (filled by JavaScript) ===== -->
+      <section class="grid" id="productGrid"></section>
+      <p class="empty" id="emptyState" hidden>No products match your search.</p>
+    </main>
+
+    <!-- ===== Cart panel ===== -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="cart" id="cart" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h2>Your cart</h2>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+
+      <ul class="cart-items" id="cartItems"></ul>
+      <p class="empty" id="cartEmpty">Your cart is empty 🛒</p>
+
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      </div>
+    </aside>
+
+    <!-- ===== Product details popup ===== -->
+    <dialog class="dialog" id="productDialog">
+      <button class="icon-btn dialog-close" id="closeDialogBtn" aria-label="Close">✕</button>
+      <div class="dialog-body" id="dialogContent"></div>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+  </body>
+</html>
